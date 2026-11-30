@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system" class="w-full max-w-full overflow-x-hidden">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b0c10">
-  <title>GelStack Pro - Subtractive Lighting & Harmony Matcher</title>
+  <meta name="theme-color" content="#08070D" id="metaThemeColor">
+  <title>GelStack Pro — Subtractive Lighting & Harmony Matcher</title>
   
-  <!-- Apple San Francisco Web Fonts (SF Pro Display & SF Mono) for Cross-Platform Fidelity -->
-  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
-  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/sf-mono" rel="stylesheet">
+  <!-- Creative App Aesthetics Typography Engine: Plus Jakarta Sans + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,15 +21,18 @@
       theme: {
         extend: {
           colors: {
-            iosBlue: '#2563eb',
-            iosPurple: '#7c3aed',
-            iosPink: '#db2777',
-            iosOrange: '#f97316',
-            iosGreen: '#10b981'
+            amethyst: {
+              deep: '#581C87',
+              primary: '#7E22CE',
+              bright: '#9333EA',
+              glow: '#C084FC'
+            },
+            iosOrange: '#f59e0b'
           },
           fontFamily: {
-            sans: ['"SF Pro Display"', '"SF Pro Text"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro"', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'sans-serif'],
-            mono: ['"SF Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+            display: ['"Plus Jakarta Sans"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           }
         }
       }
@@ -38,68 +41,127 @@
 
   <style>
     /* ==========================================================================
-       DYNAMIC DESIGN SYSTEM VARIABLES (GELSTACK PRO + APPLE SPECULAR EVOLUTION)
+       CREATIVE APP AESTHETICS — TRIADIC AMETHYST VIOLET DESIGN SYSTEM
        ========================================================================== */
-    :root, html.dark {
-      --bg-main: #0a0b10;
-      --bg-card: rgba(22, 24, 34, 0.86);
-      --bg-subcard: rgba(27, 30, 44, 0.72);
-      --border-color: rgba(255, 255, 255, 0.11);
-      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
-      --text-main: #f3f4f6;
-      --text-sub: #9ca3af;
-      --tabstrip-bg: rgba(15, 17, 26, 0.85);
-      --input-bg: rgba(255, 255, 255, 0.08);
-      --select-opt-bg: #111827;
-      --select-opt-fg: #f3f4f6;
-      --btn-reset-bg: rgba(127, 29, 29, 0.4);
-      --btn-reset-fg: #fca5a5;
-      --btn-reset-border: rgba(220, 38, 38, 0.4);
-      --badge-bg: #f97316;
-      --badge-fg: #ffffff;
-      --ambient-glow-1: rgba(37, 99, 235, 0.14);
-      --ambient-glow-2: rgba(124, 58, 237, 0.12);
+    :root {
+      color-scheme: dark;
+      --bg-base: #08070D;
+      --bg-elevated: #0E0C17;
+      --bg-surface: rgba(18, 15, 30, 0.78);
+      --bg-surface-hover: rgba(26, 22, 42, 0.90);
+      --bg-subcard: rgba(22, 18, 36, 0.72);
+      --bg-input: rgba(11, 9, 18, 0.88);
+      --bg-topbar: rgba(10, 9, 16, 0.72);
+
+      --glass-border: rgba(221, 214, 254, 0.11);
+      --glass-border-light: rgba(196, 181, 253, 0.25);
+      --specular-edge: inset 0 1px 0 0 rgba(237, 233, 254, 0.14);
+
+      --violet-deep: #581C87;
+      --violet-primary: #7E22CE;
+      --violet-bright: #9333EA;
+      --violet-glow: #C084FC;
+      --violet-soft: rgba(147, 51, 234, 0.15);
+
+      --accent-fuchsia: #E879F9;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+
+      --text-main: #FAF8FF;
+      --text-secondary: #EDE9FE;
+      --text-muted: #A199B8;
+      --text-dim: #6E6685;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 55%, #C084FC 100%);
+      --title-muted-ink: #958AB0;
+      --btn-primary-bg: linear-gradient(135deg, #A855F7 0%, #7E22CE 50%, #581C87 100%);
+      --btn-primary-hover: linear-gradient(135deg, #C084FC 0%, #9333EA 50%, #7E22CE 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(147, 51, 234, 0.08) 0%, transparent 55%);
+      --ambient-glow-1: rgba(126, 34, 206, 0.19);
+      --ambient-glow-2: rgba(217, 70, 239, 0.11);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(192, 132, 252, 0.20);
+      --btn-shadow: 0 4px 16px -2px rgba(126, 34, 206, 0.44), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --btn-reset-bg: rgba(244, 63, 94, 0.14);
+      --btn-reset-fg: #FDA4AF;
+      --btn-reset-border: rgba(244, 63, 94, 0.34);
+      --badge-bg: #7E22CE;
+      --badge-fg: #FAF8FF;
+      --spotlight-hover: rgba(192, 132, 252, 0.08);
     }
 
-    html.light, html:not(.dark) {
-      --bg-main: #f4f5f8;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-subcard: #eef0f5;
-      --border-color: rgba(0, 0, 0, 0.09);
-      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-      --card-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.09);
-      --text-main: #111827;
-      --text-sub: #4b5563;
-      --tabstrip-bg: rgba(255, 255, 255, 0.88);
-      --input-bg: rgba(0, 0, 0, 0.06);
-      --select-opt-bg: #ffffff;
-      --select-opt-fg: #111827;
-      --btn-reset-bg: rgba(254, 226, 226, 0.95);
-      --btn-reset-fg: #dc2626;
-      --btn-reset-border: rgba(239, 68, 68, 0.5);
-      --badge-bg: #ea580c;
-      --badge-fg: #ffffff;
-      --ambient-glow-1: rgba(37, 99, 235, 0.07);
-      --ambient-glow-2: rgba(219, 39, 119, 0.05);
+    html[data-theme="light"], body[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F6F4FA;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(245, 243, 255, 0.80);
+      --bg-subcard: #EFEBF7;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(255, 255, 255, 0.78);
+
+      --glass-border: rgba(88, 28, 135, 0.10);
+      --glass-border-light: rgba(126, 34, 206, 0.28);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --violet-primary: #6B21A8;
+      --violet-bright: #7E22CE;
+      --violet-glow: #9333EA;
+      --violet-soft: rgba(126, 34, 206, 0.10);
+
+      --text-main: #130D1F;
+      --text-secondary: #581C87;
+      --text-muted: #524866;
+      --text-dim: #746A8A;
+
+      --title-gradient: linear-gradient(135deg, #1E0B36 0%, #581C87 60%, #7E22CE 100%);
+      --title-muted-ink: #6A5F80;
+      --btn-primary-bg: linear-gradient(135deg, #9333EA 0%, #7E22CE 55%, #581C87 100%);
+      --btn-primary-hover: linear-gradient(135deg, #A855F7 0%, #9333EA 55%, #7E22CE 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(126, 34, 206, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(147, 51, 234, 0.10);
+      --ambient-glow-2: rgba(217, 70, 239, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(30, 11, 54, 0.10), 0 2px 6px -1px rgba(30, 11, 54, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(88, 28, 135, 0.16), 0 0 0 1px rgba(126, 34, 206, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(107, 33, 168, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+
+      --btn-reset-bg: rgba(244, 63, 94, 0.10);
+      --btn-reset-fg: #E11D48;
+      --btn-reset-border: rgba(244, 63, 94, 0.30);
+      --badge-bg: #6B21A8;
+      --badge-fg: #FFFFFF;
+      --spotlight-hover: rgba(126, 34, 206, 0.05);
+    }
+
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body, input, textarea, select, button {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
     }
 
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     body {
-      background-color: var(--bg-main);
+      background-color: var(--bg-base);
       color: var(--text-main);
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11", "kern" 1;
-      letter-spacing: -0.012em;
-      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+      letter-spacing: -0.011em;
+      transition: background-color 0.35s var(--ease-spring), color 0.35s ease;
     }
 
     /* Ambient Cinema Backdrop */
@@ -107,44 +169,155 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
       background:
         radial-gradient(circle at 18% 12%, var(--ambient-glow-1) 0%, transparent 45%),
         radial-gradient(circle at 85% 75%, var(--ambient-glow-2) 0%, transparent 48%);
     }
 
     .font-mono, #rgbText, #hexText, #valRed, #valGreen, #valBlue, #yieldValue, #outfitColorDegree, #stackCountBadge, #tabBadgeStack {
-      font-feature-settings: "tnum" 1, "cv02", "cv03";
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
       letter-spacing: -0.015em;
     }
 
-    /* Glassmorphism & Specular Card FX */
-    .glass-nav {
-      background: var(--tabstrip-bg);
+    /* Scroll-Activated Frosted Topbar (Manychat-Style) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 1px solid transparent;
+      transform: translateZ(0) scale(1.01, 1.08);
+      transition:
+        background-color 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+        backdrop-filter 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+        -webkit-backdrop-filter 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+        border-color 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+        transform 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+        inset 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+        border-radius 0.55s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .topbar.is-scrolled .topbar-bg {
+      background: var(--bg-topbar);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
+      border-bottom-color: var(--glass-border);
+      transform: translateZ(0) scale(1);
     }
-    
+
+    @media (min-width: 1024px) {
+      .topbar.is-scrolled .topbar-bg {
+        inset: 8px 20px 0;
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+      }
+    }
+
+    .topbar-inner {
+      position: relative;
+      z-index: 1;
+      padding-left: max(12px, env(safe-area-inset-left, 0px));
+      padding-right: max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    @media (min-width: 640px) {
+      .topbar-inner {
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .topbar-inner {
+        padding-left: max(32px, env(safe-area-inset-left, 0px));
+        padding-right: max(32px, env(safe-area-inset-right, 0px));
+      }
+    }
+
+    .brand-title {
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-badge {
+      background: var(--violet-soft);
+      color: var(--violet-glow);
+      border: 1px solid var(--glass-border-light);
+    }
+
+    html[data-theme="light"] .brand-badge {
+      color: var(--violet-primary);
+    }
+
+    .btn-ghost {
+      background: var(--bg-subcard);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--glass-border-light);
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-amethyst {
+      background: var(--btn-primary-bg);
+      color: #ffffff;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.25s var(--ease-spring), filter 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary-amethyst:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 479px) {
+      .btn-label-desktop {
+        display: none;
+      }
+    }
+
+    /* Specular Glass Cards & HubSpot Micro-Interactions */
     .glass-card {
-      background: var(--bg-card);
+      background: var(--card-wash), var(--bg-surface);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--specular-edge), var(--card-shadow);
       position: relative;
       overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* Specular Cursor Spotlight */
+    @media (min-width: 1024px) {
+      .glass-card.sticky-panel {
+        position: sticky;
+        top: calc(82px + env(safe-area-inset-top, 0px));
+      }
+    }
+
     .specular-card::before {
       content: '';
       position: absolute;
       inset: 0;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-        rgba(255, 255, 255, 0.07),
+        var(--spotlight-hover),
         transparent 60%
       );
       opacity: 0;
@@ -152,15 +325,24 @@
       pointer-events: none;
       z-index: 1;
     }
-    html.light .specular-card::before {
-      background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-        rgba(37, 99, 235, 0.05),
-        transparent 60%
-      );
-    }
     .specular-card:hover::before {
       opacity: 1;
+    }
+
+    .metric-card {
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-light);
+      box-shadow: var(--specular-edge), var(--card-shadow-hover);
+    }
+
+    .btn-icon-nudge {
+      transition: transform 0.25s var(--ease-spring);
+    }
+    button:hover .btn-icon-nudge {
+      transform: translateX(2px);
     }
 
     /* Dynamic Contrast Reset Button */
@@ -168,45 +350,29 @@
       background: var(--btn-reset-bg);
       color: var(--btn-reset-fg);
       border: 1px solid var(--btn-reset-border);
+      transition: transform 0.25s var(--ease-spring), filter 0.25s ease;
+    }
+    .btn-reset-contrast:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
     }
 
-    /* High-contrast Theme Select styling with clean chevron spacing */
-    .theme-select {
-      background-color: var(--input-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      padding-right: 2.25rem !important;
-      background-repeat: no-repeat;
-      background-position: right 0.75rem center;
-      background-size: 0.75rem 0.75rem;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f4f6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 15l5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
-    }
-    html.light .theme-select, html:not(.dark) .theme-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 15l5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
-    }
-    .theme-select option {
-      background-color: var(--select-opt-bg);
-      color: var(--select-opt-fg);
-    }
-
-    /* Strict Active Tab Styling - Pure White Text */
+    /* Strict Active Tab Styling - Amethyst Violet */
     .tab-btn-active {
-      background: linear-gradient(135deg, #2563eb, #7c3aed, #db2777) !important;
+      background: var(--btn-primary-bg) !important;
       color: #ffffff !important;
       font-weight: 700 !important;
       opacity: 1 !important;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+      box-shadow: var(--btn-shadow);
     }
     .tab-btn-inactive {
       background: transparent;
-      color: var(--text-main);
-      opacity: 0.75;
+      color: var(--text-muted);
+      opacity: 0.85;
     }
     .tab-btn-inactive:hover {
       opacity: 1;
+      color: var(--text-main);
     }
 
     .shimmer-tabstrip {
@@ -217,7 +383,7 @@
       content: '';
       position: absolute;
       top: 0; left: -100%; width: 50%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      background: linear-gradient(90deg, transparent, rgba(237, 233, 254, 0.08), transparent);
       animation: shimmer 8s infinite ease-in-out;
       pointer-events: none;
     }
@@ -242,7 +408,7 @@
       background: linear-gradient(
         60deg,
         transparent 30%,
-        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0.40) 50%,
         transparent 70%
       );
       transform: rotate(25deg);
@@ -269,8 +435,8 @@
 
     /* Surface Textures */
     .bg-texture-stage {
-      background: #090a10;
-      background-image: radial-gradient(circle at 50% 50%, rgba(35, 40, 60, 0.95) 0%, rgba(5, 5, 8, 1) 100%);
+      background: #08070D;
+      background-image: radial-gradient(circle at 50% 50%, rgba(36, 28, 60, 0.92) 0%, rgba(5, 4, 8, 1) 100%);
     }
     .bg-texture-wall {
       background: #9ca3af;
@@ -286,49 +452,55 @@
       background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0), radial-gradient(rgba(0,0,0,0.4) 1px, transparent 0);
       background-size: 6px 6px, 12px 12px;
     }
+
+    .toast-safe {
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-12 w-full max-w-full overflow-x-hidden">
+<body class="min-h-screen flex flex-col pb-12 w-full">
   <div class="ambient-backdrop"></div>
 
-  <!-- Header Navigation Bar (Mobile Responsive & Tight) -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-black/10 dark:border-white/10 px-3 sm:px-5 lg:px-8 py-2.5 lg:py-3.5">
-    <div class="max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-4 w-full">
+  <!-- Scroll-Activated Frosted Topbar (Manychat-Style + iOS Safe Area) -->
+  <header class="topbar">
+    <div class="topbar-bg"></div>
+    <div class="topbar-inner max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto py-2.5 lg:py-3.5 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-4 w-full">
       
       <!-- Brand Title & Icon -->
       <div class="flex items-center space-x-2 lg:space-x-2.5 shrink-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-xl bg-gradient-to-r from-blue-600 via-violet-600 to-pink-600 flex items-center justify-center shadow-md shadow-pink-950/20 border border-white/20 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-xl btn-primary-amethyst flex items-center justify-center border border-white/20 shrink-0">
           <svg class="w-4 h-4 sm:w-5 sm:h-5 lg:w-5 lg:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
           </svg>
         </div>
         <div class="leading-tight">
           <div class="flex items-center space-x-1.5">
-            <h1 class="text-xs sm:text-base lg:text-lg font-bold tracking-tight whitespace-nowrap" style="color: var(--text-main)">GelStack Pro</h1>
-            <span class="hidden sm:inline-block text-[9px] lg:text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-blue-600/20 text-blue-500 dark:text-blue-400 border border-blue-500/30 tracking-wider">12-PACK</span>
+            <h1 class="brand-title text-sm sm:text-base lg:text-lg font-bold tracking-tight whitespace-nowrap">GelStack Pro</h1>
+            <span class="hidden sm:inline-block brand-badge text-[9px] lg:text-[10px] uppercase font-bold px-1.5 py-0.5 rounded tracking-wider">12-PACK</span>
           </div>
-          <p class="hidden sm:block text-[10px] lg:text-xs opacity-75 whitespace-nowrap tracking-[-0.01em]" style="color: var(--text-sub)">Subtractive Engine & Harmony Matcher</p>
+          <p class="hidden sm:block text-[10px] lg:text-xs whitespace-nowrap tracking-[-0.01em]" style="color: var(--text-muted)">Subtractive Engine & Harmony Matcher</p>
         </div>
       </div>
 
-      <!-- Theme Switcher & Actions -->
+      <!-- 3-Way Theme Toggle & Actions -->
       <div class="flex items-center space-x-1.5 lg:space-x-2 shrink-0">
-        <!-- Compact Theme Selector Dropdown -->
-        <select id="themeSelector" onchange="setTheme(this.value)" aria-label="Theme Mode" class="theme-select pl-2.5 pr-8 py-1 lg:py-1.5 lg:pl-3.5 lg:pr-10 rounded-lg lg:rounded-xl text-[11px] lg:text-xs font-semibold focus:outline-none cursor-pointer whitespace-nowrap">
-          <option value="system">💻 System</option>
-          <option value="dark">🌙 Dark</option>
-          <option value="light">☀️ Light</option>
-        </select>
+        <!-- System -> Dark -> Light 3-Way Toggle -->
+        <button id="btnTheme" onclick="cycleTheme()" aria-label="Theme: System" title="Theme: System (click to switch)" class="touch-bounce btn-ghost px-2.5 py-1.5 lg:px-3 lg:py-1.5 rounded-lg lg:rounded-xl text-[11px] lg:text-xs font-semibold flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
+          <span id="themeIcon" class="flex items-center justify-center" style="color: var(--violet-glow)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </span>
+          <span id="themeLabel" class="btn-label-desktop">System</span>
+        </button>
 
-        <button onclick="togglePwaModal()" class="touch-bounce p-1.5 sm:px-2.5 sm:py-1 lg:px-3 lg:py-1.5 rounded-lg lg:rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] lg:text-xs flex items-center space-x-1 shrink-0" style="color: var(--text-main)">
-          <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button onclick="togglePwaModal()" class="touch-bounce btn-ghost p-1.5 sm:px-2.5 sm:py-1.5 lg:px-3 lg:py-1.5 rounded-lg lg:rounded-xl text-[11px] lg:text-xs flex items-center space-x-1 shrink-0" aria-label="Save to Home Screen">
+          <svg class="w-4 h-4" style="color: var(--violet-glow)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
           </svg>
-          <span class="hidden md:inline font-medium">Save</span>
+          <span class="btn-label-desktop font-medium">Save</span>
         </button>
         
         <!-- High Contrast Compact Reset Button -->
-        <button onclick="clearAllGels()" class="touch-bounce px-2.5 py-1 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl btn-reset-contrast text-[11px] lg:text-xs font-bold shadow-sm whitespace-nowrap shrink-0">
+        <button onclick="clearAllGels()" class="touch-bounce px-2.5 py-1.5 lg:px-3.5 lg:py-1.5 rounded-lg lg:rounded-xl btn-reset-contrast text-[11px] lg:text-xs font-bold shadow-sm whitespace-nowrap shrink-0">
           Reset
         </button>
       </div>
@@ -337,23 +509,23 @@
   </header>
 
   <!-- Main Responsive Grid -->
-  <main class="flex-1 max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto w-full px-3 sm:px-5 lg:px-8 pt-3.5 sm:pt-5 lg:pt-8 pb-8 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-6 lg:gap-8">
+  <main class="relative z-10 flex-1 max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto w-full px-3 sm:px-5 lg:px-8 pt-3.5 sm:pt-5 lg:pt-8 pb-8 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-6 lg:gap-8">
 
     <!-- LEFT COLUMN: SPOTLIGHT PREVIEW & SPECTRAL METERS -->
     <div class="md:col-span-5 lg:col-span-5 xl:col-span-5 space-y-4 lg:space-y-5">
       
       <!-- Spotlight Stage Card -->
-      <section class="glass-card specular-card rounded-2xl lg:rounded-3xl p-3.5 sm:p-4 lg:p-5 relative overflow-hidden space-y-3 lg:space-y-4">
+      <section class="glass-card specular-card sticky-panel rounded-2xl lg:rounded-3xl p-3.5 sm:p-4 lg:p-5 space-y-3 lg:space-y-4">
         
         <!-- Header Fixture Info -->
-        <div class="flex items-center justify-between text-xs lg:text-sm" style="color: var(--text-sub)">
+        <div class="flex items-center justify-between text-xs lg:text-sm" style="color: var(--text-muted)">
           <div class="flex items-center space-x-1.5 truncate pr-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
             <span id="lampSourceLabel" class="font-medium truncate" style="color: var(--text-main)">5600K Daylight LED</span>
           </div>
-          <button onclick="switchTab('settings')" class="text-blue-500 hover:underline flex items-center space-x-1 text-[11px] lg:text-xs font-semibold shrink-0">
+          <button onclick="switchTab('settings')" class="hover:underline flex items-center space-x-1 text-[11px] lg:text-xs font-semibold shrink-0" style="color: var(--violet-glow)">
             <span>Stage</span>
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <svg class="w-3 h-3 btn-icon-nudge" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
 
@@ -451,18 +623,18 @@
       <!-- TAB 1: 🎨 HARMONY MATCHER (DEFAULT OPENING TAB) -->
       <section id="tab-harmony" class="space-y-4">
         
-        <div class="glass-card specular-card p-4 lg:p-6 rounded-2xl lg:rounded-3xl space-y-4 border border-black/10 dark:border-white/10">
+        <div class="glass-card specular-card p-4 lg:p-6 rounded-2xl lg:rounded-3xl space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-xs lg:text-sm font-bold uppercase tracking-wider text-blue-500 dark:text-blue-400">Outfit & Wardrobe Color Picker</h2>
-              <p class="text-[11px] lg:text-xs" style="color: var(--text-sub)">Touch or drag the color wheel & tweak sliders to pick your subject's outfit tone.</p>
+              <h2 class="text-xs lg:text-sm font-bold uppercase tracking-wider" style="color: var(--violet-glow)">Outfit & Wardrobe Color Picker</h2>
+              <p class="text-[11px] lg:text-xs" style="color: var(--text-muted)">Touch or drag the color wheel & tweak sliders to pick your subject's outfit tone.</p>
             </div>
             <!-- Current Outfit Color Swatch -->
             <div class="flex items-center space-x-2 lg:space-x-2.5">
               <div id="outfitSwatch" class="w-9 h-9 lg:w-10 lg:h-10 rounded-full border-2 border-white/50 shadow-md" style="background-color: #00E5FF;"></div>
               <div class="text-right">
                 <div id="outfitColorName" class="text-xs lg:text-sm font-bold" style="color: var(--text-main)">Cobalt Blue</div>
-                <div id="outfitColorDegree" class="text-[10px] lg:text-xs font-mono text-orange-500 font-bold">190° | 100% S | 50% L</div>
+                <div id="outfitColorDegree" class="text-[10px] lg:text-xs font-mono text-amber-500 font-bold">190° | 100% S | 50% L</div>
               </div>
             </div>
           </div>
@@ -480,40 +652,40 @@
             <div class="sm:col-span-6 space-y-3 bg-black/5 dark:bg-white/5 p-3 lg:p-4 rounded-xl lg:rounded-2xl border border-black/10 dark:border-white/10">
               <div class="space-y-1">
                 <div class="flex justify-between text-xs lg:text-sm">
-                  <span class="font-semibold" style="color: var(--text-sub)">Saturation</span>
-                  <span id="satValueText" class="font-mono font-bold text-blue-500">100%</span>
+                  <span class="font-semibold" style="color: var(--text-muted)">Saturation</span>
+                  <span id="satValueText" class="font-mono font-bold" style="color: var(--violet-glow)">100%</span>
                 </div>
-                <input type="range" id="satSlider" min="0" max="100" value="100" oninput="onSatLightChange()" class="w-full accent-blue-600 h-1.5 lg:h-2 bg-black/20 rounded-lg cursor-pointer">
+                <input type="range" id="satSlider" min="0" max="100" value="100" oninput="onSatLightChange()" class="w-full accent-purple-600 h-1.5 lg:h-2 bg-black/20 rounded-lg cursor-pointer">
               </div>
 
               <div class="space-y-1">
                 <div class="flex justify-between text-xs lg:text-sm">
-                  <span class="font-semibold" style="color: var(--text-sub)">Lightness / Luminosity</span>
-                  <span id="lightValueText" class="font-mono font-bold text-pink-500">50%</span>
+                  <span class="font-semibold" style="color: var(--text-muted)">Lightness / Luminosity</span>
+                  <span id="lightValueText" class="font-mono font-bold text-fuchsia-400">50%</span>
                 </div>
-                <input type="range" id="lightSlider" min="10" max="90" value="50" oninput="onSatLightChange()" class="w-full accent-pink-600 h-1.5 lg:h-2 bg-black/20 rounded-lg cursor-pointer">
+                <input type="range" id="lightSlider" min="10" max="90" value="50" oninput="onSatLightChange()" class="w-full accent-fuchsia-500 h-1.5 lg:h-2 bg-black/20 rounded-lg cursor-pointer">
               </div>
             </div>
           </div>
 
           <!-- Harmony Selector Pills -->
           <div class="space-y-1.5 pt-1">
-            <label class="text-[11px] lg:text-xs font-semibold uppercase tracking-wider" style="color: var(--text-sub)">Select Color Harmony Rule</label>
+            <label class="text-[11px] lg:text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted)">Select Color Harmony Rule</label>
             <div class="grid grid-cols-3 gap-2 lg:gap-3">
-              <button onclick="setHarmonyMode('complementary')" id="harmBtn-complementary" class="py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-bold border transition-all bg-gradient-to-r from-blue-600 to-violet-600 text-white border-blue-500 shadow-sm">
+              <button onclick="setHarmonyMode('complementary')" id="harmBtn-complementary" class="py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-bold border transition-all btn-primary-amethyst border-purple-500/50">
                 Pop (Complementary)
               </button>
-              <button onclick="setHarmonyMode('analogous')" id="harmBtn-analogous" class="py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-medium border transition-all bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10" style="color: var(--text-sub)">
+              <button onclick="setHarmonyMode('analogous')" id="harmBtn-analogous" class="py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-medium border transition-all bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10" style="color: var(--text-muted)">
                 Mood (Analogous)
               </button>
-              <button onclick="setHarmonyMode('triadic')" id="harmBtn-triadic" class="py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-medium border transition-all bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10" style="color: var(--text-sub)">
+              <button onclick="setHarmonyMode('triadic')" id="harmBtn-triadic" class="py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-medium border transition-all bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10" style="color: var(--text-muted)">
                 Vibrant (Triadic)
               </button>
             </div>
           </div>
 
           <!-- Hero Action Button with Light Sweep Shimmer Effect -->
-          <button id="btnDiscoverHarmonies" onclick="triggerDiscoverHarmonies()" class="touch-bounce btn-discover-shimmer w-full py-3 lg:py-3.5 rounded-xl lg:rounded-2xl bg-gradient-to-r from-blue-600 via-violet-600 to-pink-600 font-bold text-white text-xs lg:text-sm shadow-lg shadow-pink-950/20 flex items-center justify-center space-x-2">
+          <button id="btnDiscoverHarmonies" onclick="triggerDiscoverHarmonies()" class="touch-bounce btn-discover-shimmer btn-primary-amethyst w-full py-3 lg:py-3.5 rounded-xl lg:rounded-2xl font-bold text-white text-xs lg:text-sm flex items-center justify-center space-x-2">
             <span>✨</span>
             <span>Discover Gel Harmonies</span>
             <span>✨</span>
@@ -524,7 +696,7 @@
         <div id="harmonySuggestionsSection" class="hidden space-y-3 transition-all duration-300 transform scale-95 opacity-0">
           <div class="flex items-center justify-between px-1">
             <h3 class="text-xs font-semibold uppercase tracking-wider opacity-80" style="color: var(--text-main)">Recommended Gel Setups</h3>
-            <span id="harmonyRuleTag" class="text-[10px] font-semibold text-blue-500 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">Pop (Complementary)</span>
+            <span id="harmonyRuleTag" class="text-[10px] font-semibold px-2 py-0.5 rounded border" style="color: var(--violet-glow); background: var(--violet-soft); border-color: var(--glass-border-light)">Pop (Complementary)</span>
           </div>
 
           <div id="harmonyResultsList" class="space-y-2.5">
@@ -626,8 +798,8 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-black/90 border border-blue-500/40 text-white text-xs font-medium shadow-2xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 flex items-center space-x-2">
-    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+  <div id="toastNotification" class="toast-safe fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-black/90 border border-purple-500/40 text-white text-xs font-medium shadow-2xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 flex items-center space-x-2">
+    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
     <span id="toastMessage">Recipe copied to clipboard!</span>
   </div>
 
@@ -1110,11 +1282,11 @@
         const btn = document.getElementById(`harmBtn-${m}`);
         if (btn) {
           if (m === mode) {
-            btn.className = 'py-2 rounded-xl text-xs font-bold border transition-all bg-gradient-to-r from-blue-600 to-violet-600 text-white border-blue-500 shadow-sm';
+            btn.className = 'py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-bold border transition-all btn-primary-amethyst border-purple-500/50';
             btn.style.color = '#ffffff';
           } else {
-            btn.className = 'py-2 rounded-xl text-xs font-medium border transition-all bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10';
-            btn.style.color = 'var(--text-sub)';
+            btn.className = 'py-2 lg:py-2.5 rounded-xl text-xs lg:text-sm font-medium border transition-all bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10';
+            btn.style.color = 'var(--text-muted)';
           }
         }
       });
@@ -1208,7 +1380,7 @@
         const swatchHex = computeSubtractiveOpticsHex(preset.gels);
 
         return `
-          <div class="glass-card p-3 rounded-xl border border-black/10 dark:border-white/10 flex items-center justify-between space-x-3">
+          <div class="glass-card specular-card metric-card p-3 rounded-xl flex items-center justify-between space-x-3">
             <div class="flex items-center space-x-3">
               <div class="w-10 h-10 rounded-xl shadow-md border border-black/20 dark:border-white/20 flex-shrink-0 transition-colors duration-300 flex items-center justify-center font-bold text-[9px] text-white/90 drop-shadow" style="background-color: ${swatchHex}">
                 ${preset.gels.length === 1 ? '1 GEL' : 'STACK'}
@@ -1216,14 +1388,14 @@
               <div class="space-y-0.5">
                 <div class="text-xs font-bold" style="color: var(--text-main)">${preset.title}</div>
                 <div class="text-[10px] text-amber-600 dark:text-iosOrange font-semibold">${gelNames}</div>
-                <div class="text-[10px] leading-tight opacity-75" style="color: var(--text-sub)">${preset.desc}</div>
+                <div class="text-[10px] leading-tight opacity-75" style="color: var(--text-muted)">${preset.desc}</div>
               </div>
             </div>
 
             <button onclick="applyPresetAndJumpToRig('${preset.id}')" 
-                    class="touch-bounce px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-xs shrink-0 flex items-center space-x-1 shadow-md">
+                    class="touch-bounce btn-primary-amethyst px-3 py-2 rounded-xl text-white font-bold text-xs shrink-0 flex items-center space-x-1">
               <span>Setup How-To</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <svg class="w-3.5 h-3.5 btn-icon-nudge" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </div>
         `;
@@ -1323,13 +1495,13 @@
       const grid = document.getElementById('gelPaletteGrid');
       grid.innerHTML = GELS.map(gel => `
         <button onclick="addGelToStack('${gel.id}')" 
-                class="touch-bounce glass-card specular-card p-2.5 lg:p-3 rounded-xl lg:rounded-2xl flex flex-col items-center justify-between border border-black/10 dark:border-white/10 hover:border-blue-500 transition-all text-center group">
+                class="touch-bounce glass-card specular-card metric-card p-2.5 lg:p-3 rounded-xl lg:rounded-2xl flex flex-col items-center justify-between transition-all text-center group">
           <div class="w-11 h-11 lg:w-12 lg:h-12 rounded-lg lg:rounded-xl shadow-inner mb-2 relative overflow-hidden flex items-center justify-center border border-black/20 dark:border-white/20"
                style="background-color: ${gel.hex};">
             <span class="text-[8px] lg:text-[9px] font-bold ${gel.id === 'white' ? 'text-gray-900' : 'text-white/90'} drop-shadow uppercase tracking-wider">${gel.tag}</span>
           </div>
-          <span class="text-[11px] lg:text-xs font-semibold group-hover:text-blue-500 truncate w-full" style="color: var(--text-main)">${gel.name}</span>
-          <span class="text-[10px] lg:text-[11px] mt-0.5 opacity-70" style="color: var(--text-sub)">+ Add Sheet</span>
+          <span class="text-[11px] lg:text-xs font-semibold group-hover:text-purple-400 truncate w-full" style="color: var(--text-main)">${gel.name}</span>
+          <span class="text-[10px] lg:text-[11px] mt-0.5 opacity-70" style="color: var(--text-muted)">+ Add Sheet</span>
         </button>
       `).join('');
     }
@@ -1343,17 +1515,17 @@
       container.innerHTML = filtered.map((preset) => {
         const gelNames = preset.gels.map(gid => GELS.find(g => g.id === gid)?.name).join(' + ');
         return `
-          <div class="glass-card specular-card p-3 lg:p-3.5 rounded-xl lg:rounded-2xl border border-black/10 dark:border-white/10 flex items-center justify-between">
+          <div class="glass-card specular-card metric-card p-3 lg:p-3.5 rounded-xl lg:rounded-2xl flex items-center justify-between">
             <div class="space-y-1 pr-2">
               <div class="flex items-center space-x-2">
                 <h3 class="text-xs lg:text-sm font-bold" style="color: var(--text-main)">${preset.title}</h3>
-                <span class="text-[9px] lg:text-[10px] font-semibold px-1.5 py-0.2 rounded bg-black/10 dark:bg-black/30 text-blue-500 dark:text-blue-400 border border-blue-500/20 uppercase tracking-wider">${preset.category}</span>
+                <span class="text-[9px] lg:text-[10px] font-semibold px-1.5 py-0.2 rounded border uppercase tracking-wider" style="color: var(--violet-glow); background: var(--violet-soft); border-color: var(--glass-border-light)">${preset.category}</span>
               </div>
               <p class="text-[11px] lg:text-xs text-amber-600 dark:text-iosOrange font-semibold">${gelNames}</p>
-              <p class="text-[10px] lg:text-[11px] leading-tight opacity-75" style="color: var(--text-sub)">${preset.desc}</p>
+              <p class="text-[10px] lg:text-[11px] leading-tight opacity-75" style="color: var(--text-muted)">${preset.desc}</p>
             </div>
             <button onclick="applyPreset('${preset.id}')" 
-                    class="touch-bounce shrink-0 px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl bg-blue-600 text-white font-medium text-xs lg:text-sm shadow-md">
+                    class="touch-bounce btn-primary-amethyst shrink-0 px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl text-white font-medium text-xs lg:text-sm">
               Apply
             </button>
           </div>
@@ -1367,11 +1539,11 @@
         const btn = document.getElementById(`catBtn-${c}`);
         if (btn) {
           if (c === cat) {
-            btn.className = 'px-3 py-1.5 rounded-full font-medium bg-blue-600 text-white shrink-0';
+            btn.className = 'px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-full font-semibold btn-primary-amethyst text-white shrink-0';
             btn.style.color = '#ffffff';
           } else {
-            btn.className = 'px-3 py-1.5 rounded-full font-medium bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 shrink-0';
-            btn.style.color = 'var(--text-sub)';
+            btn.className = 'px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-full font-medium bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 shrink-0';
+            btn.style.color = 'var(--text-muted)';
           }
         }
       });
@@ -1382,12 +1554,12 @@
       const container = document.getElementById('lampOptions');
       container.innerHTML = FIXTURES.map(fix => `
         <button onclick="selectFixture('${fix.id}')" 
-                class="touch-bounce w-full p-3 rounded-xl border flex items-center justify-between text-left transition-all ${selectedFixture.id === fix.id ? 'bg-blue-600/15 border-blue-500' : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'}">
+                class="touch-bounce w-full p-3 rounded-xl border flex items-center justify-between text-left transition-all ${selectedFixture.id === fix.id ? 'bg-purple-600/15 border-purple-500' : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'}">
           <div>
             <div class="text-xs font-bold" style="color: var(--text-main)">${fix.name}</div>
-            <div class="text-[10px]" style="color: var(--text-sub)">${fix.desc}</div>
+            <div class="text-[10px]" style="color: var(--text-muted)">${fix.desc}</div>
           </div>
-          ${selectedFixture.id === fix.id ? '<span class="text-blue-500 dark:text-blue-400 text-xs font-bold">Active</span>' : ''}
+          ${selectedFixture.id === fix.id ? '<span class="text-xs font-bold" style="color: var(--violet-glow)">Active</span>' : ''}
         </button>
       `).join('');
     }
@@ -1396,7 +1568,7 @@
       const container = document.getElementById('surfaceOptions');
       container.innerHTML = SURFACES.map(surf => `
         <button onclick="selectSurface('${surf.id}')" 
-                class="touch-bounce p-2 rounded-xl border text-center transition-all text-xs font-medium ${selectedSurface.id === surf.id ? 'bg-blue-600/15 border-blue-500' : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'}" style="color: var(--text-main)">
+                class="touch-bounce p-2 rounded-xl border text-center transition-all text-xs font-medium ${selectedSurface.id === surf.id ? 'bg-purple-600/15 border-purple-500' : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'}" style="color: var(--text-main)">
           ${surf.name}
         </button>
       `).join('');
@@ -1734,29 +1906,68 @@
     }
 
     /* ==========================================================================
-       THEME MANAGEMENT & INITIALIZATION
+       3-WAY SYSTEM-DEFAULT THEME ENGINE & SCROLL-ACTIVATED TOPBAR
        ========================================================================== */
-    function setTheme(mode) {
+    const THEME_MODES = ['system', 'dark', 'light'];
+    const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    let themeMode = 'system';
+    try {
+      const saved = localStorage.getItem('gelstack_theme');
+      if (THEME_MODES.includes(saved)) themeMode = saved;
+    } catch (_) {}
+
+    const THEME_ICONS = {
+      system: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>',
+      dark: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
+      light: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>'
+    };
+    const THEME_LABELS = { system: 'System', dark: 'Dark', light: 'Light' };
+
+    function applyTheme(mode) {
+      themeMode = THEME_MODES.includes(mode) ? mode : 'system';
+      const resolved = themeMode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : themeMode;
       const html = document.documentElement;
-      html.setAttribute('data-theme', mode);
+      html.setAttribute('data-theme', resolved);
+      html.classList.toggle('dark', resolved === 'dark');
+      html.classList.toggle('light', resolved === 'light');
 
-      let useDark = false;
-      if (mode === 'dark') {
-        useDark = true;
-      } else if (mode === 'light') {
-        useDark = false;
-      } else {
-        useDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', resolved === 'light' ? '#F6F4FA' : '#08070D');
+
+      const btn = document.getElementById('btnTheme');
+      const iconEl = document.getElementById('themeIcon');
+      const labelEl = document.getElementById('themeLabel');
+      if (iconEl) iconEl.innerHTML = THEME_ICONS[themeMode];
+      if (labelEl) labelEl.textContent = THEME_LABELS[themeMode];
+      if (btn) {
+        const label = `Theme: ${THEME_LABELS[themeMode]}`;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', `${label} (click to cycle)`);
       }
 
-      if (useDark) {
-        html.classList.add('dark');
-        html.classList.remove('light');
-      } else {
-        html.classList.remove('dark');
-        html.classList.add('light');
-      }
+      try { localStorage.setItem('gelstack_theme', themeMode); } catch (_) {}
     }
+
+    function cycleTheme() {
+      const nextIdx = (THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length;
+      applyTheme(THEME_MODES[nextIdx]);
+      triggerHaptic();
+    }
+
+    if (sysMedia && sysMedia.addEventListener) {
+      sysMedia.addEventListener('change', () => {
+        if (themeMode === 'system') applyTheme('system');
+      });
+    }
+    applyTheme(themeMode);
+
+    // Scroll-Activated Frosted Topbar (Manychat-Style)
+    const topbar = document.querySelector('.topbar');
+    const syncTopbarScroll = () => {
+      if (topbar) topbar.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', syncTopbarScroll, { passive: true });
+    syncTopbarScroll();
 
     // App Initialization on DOM Load
     window.addEventListener('DOMContentLoaded', () => {
@@ -1766,20 +1977,8 @@
       renderFixtureOptions();
       renderSurfaceOptions();
       updateAppUI();
-
-      const themeSelector = document.getElementById('themeSelector');
-      if (themeSelector) {
-        setTheme(themeSelector.value);
-      }
-
-      if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-          const currentTheme = document.getElementById('themeSelector')?.value;
-          if (currentTheme === 'system') {
-            setTheme('system');
-          }
-        });
-      }
+      applyTheme(themeMode);
+      syncTopbarScroll();
     });
   </script>
 </body>
