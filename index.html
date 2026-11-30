@@ -304,6 +304,12 @@
       transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
+    .glass-card:hover,
+    .glass-card:active {
+      border-color: var(--glass-border-light);
+      box-shadow: var(--specular-edge), var(--card-shadow-hover);
+    }
+
     @media (min-width: 1024px) {
       .glass-card.sticky-panel {
         position: sticky;
