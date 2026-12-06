@@ -9,5 +9,5 @@ function doGet(e) {
   return HtmlService.createHtmlOutputFromFile('index')
     .setTitle('GelStack Pro — Subtractive Lighting & Harmony Matcher')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }

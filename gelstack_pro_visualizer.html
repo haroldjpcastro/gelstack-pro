@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#08070D" id="metaThemeColor">
   <script>
     (function () {
@@ -70,7 +70,7 @@
       --bg-surface-hover: rgba(26, 22, 42, 0.90);
       --bg-subcard: rgba(22, 18, 36, 0.72);
       --bg-input: rgba(11, 9, 18, 0.88);
-      --bg-topbar: rgba(10, 9, 16, 0.72);
+      --bg-topbar: rgba(8, 7, 13, 0.72);
 
       --glass-border: rgba(221, 214, 254, 0.11);
       --glass-border-light: rgba(196, 181, 253, 0.25);
@@ -124,7 +124,7 @@
       --bg-surface-hover: rgba(245, 243, 255, 0.80);
       --bg-subcard: #EFEBF7;
       --bg-input: #FFFFFF;
-      --bg-topbar: rgba(255, 255, 255, 0.78);
+      --bg-topbar: rgba(246, 244, 250, 0.74);
 
       --glass-border: rgba(88, 28, 135, 0.10);
       --glass-border-light: rgba(126, 34, 206, 0.28);
@@ -164,14 +164,24 @@
       --spotlight-hover: rgba(126, 34, 206, 0.05);
     }
 
+    html {
+      background-color: #08070D;
+      background-color: var(--bg-base);
+    }
+
+    html[data-theme="light"] {
+      background-color: #F6F4FA;
+      background-color: var(--bg-base);
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
+      min-height: 100svh;
       min-height: 100dvh;
       overflow-x: clip;
       max-width: 100%;
-      background-color: var(--bg-base);
     }
 
     body, input, textarea, select, button {
@@ -187,24 +197,17 @@
     }
 
     body {
+      background-color: #08070D;
       background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--ambient-glow-1) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, var(--ambient-glow-2) 0%, transparent 48%);
       color: var(--text-main);
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
       letter-spacing: -0.011em;
       transition: background-color 0.35s var(--ease-spring), color 0.35s ease;
-    }
-
-    /* Ambient Cinema Backdrop */
-    .ambient-backdrop {
-      position: fixed;
-      inset: -80px 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 18% 12%, var(--ambient-glow-1) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, var(--ambient-glow-2) 0%, transparent 48%);
     }
 
     .font-mono, #rgbText, #hexText, #valRed, #valGreen, #valBlue, #yieldValue, #outfitColorDegree, #stackCountBadge, #tabBadgeStack {
@@ -214,12 +217,24 @@
       letter-spacing: -0.015em;
     }
 
+    /* Safari 26+ Liquid Glass Top-Edge Tint Shim (no backdrop-filter so WebKit samples --bg-base) */
+    .safari-top-tint {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      z-index: 51;
+      pointer-events: none;
+      background-color: var(--bg-base);
+    }
+
     /* Scroll-Activated Frosted Topbar (Manychat-Style) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       padding-top: env(safe-area-inset-top, 0px);
+      background: transparent;
     }
 
     .topbar-bg {
@@ -327,6 +342,11 @@
     @media (max-width: 479px) {
       .btn-label-desktop {
         display: none;
+      }
+      .topbar button {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
       }
     }
 
@@ -500,10 +520,29 @@
     .toast-safe {
       bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
+
+    .workspace-main {
+      padding-left: max(12px, env(safe-area-inset-left, 0px));
+      padding-right: max(12px, env(safe-area-inset-right, 0px));
+      padding-bottom: max(96px, calc(72px + env(safe-area-inset-bottom, 0px)));
+    }
+    @media (min-width: 640px) {
+      .workspace-main {
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+        padding-bottom: 64px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .workspace-main {
+        padding-left: max(32px, env(safe-area-inset-left, 0px));
+        padding-right: max(32px, env(safe-area-inset-right, 0px));
+      }
+    }
   </style>
 </head>
-<body class="flex flex-col pb-12 w-full">
-  <div class="ambient-backdrop"></div>
+<body class="flex flex-col w-full">
+  <div class="safari-top-tint" aria-hidden="true"></div>
 
   <!-- Scroll-Activated Frosted Topbar (Manychat-Style + iOS Safe Area) -->
   <header class="topbar">
@@ -553,7 +592,7 @@
   </header>
 
   <!-- Main Responsive Grid -->
-  <main class="relative z-10 flex-1 max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto w-full px-3 sm:px-5 lg:px-8 pt-3.5 sm:pt-5 lg:pt-8 pb-8 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-6 lg:gap-8">
+  <main class="relative z-10 flex-1 max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1400px] mx-auto w-full pt-3.5 sm:pt-5 lg:pt-8 space-y-4 md:space-y-0 md:grid md:grid-cols-12 md:gap-6 lg:gap-8 workspace-main">
 
     <!-- LEFT COLUMN: SPOTLIGHT PREVIEW & SPECTRAL METERS -->
     <div class="md:col-span-5 lg:col-span-5 xl:col-span-5 space-y-4 lg:space-y-5">
